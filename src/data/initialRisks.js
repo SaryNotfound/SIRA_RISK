@@ -1,0 +1,298 @@
+// ============================================================
+// SIRA — Datos Iniciales: 10 Riesgos Precargados
+// Proyecto: Optimización e Integración del Sistema de
+// Gestión de Salas de Cine en Barranquilla
+// ============================================================
+
+export const initialRisks = [
+  {
+    id: 'R001',
+    name: 'Retraso en la Integración de Módulos',
+    description:
+      'Posibles retrasos en la integración entre los módulos de reservas, ventas, programación de funciones y administración de salas.',
+    category: 'Cronograma',
+    phase: 'Ejecución',
+    probability: 4,
+    impact: 5,
+    score: 20,
+    level: 'Crítico',
+    zone: 'Crítica',
+    strategy: 'Mitigar',
+    actions:
+      'Establecer sprints de integración semanales. Definir interfaces claras entre módulos. Realizar pruebas de integración tempranas.',
+    responsible: 'Líder de Desarrollo',
+    indicator: '% de módulos integrados según cronograma',
+    frequency: 'Semanal',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r001-1',
+        date: '2026-05-15',
+        comment: 'Se identificó dependencia entre módulos que puede afectar la fecha de entrega. Se convocó reunión de alineación técnica.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R002',
+    name: 'Fallas de Compatibilidad entre Sistemas',
+    description:
+      'Problemas de interoperabilidad entre el nuevo sistema y plataformas existentes del cine.',
+    category: 'Técnico',
+    phase: 'Ejecución',
+    probability: 4,
+    impact: 4,
+    score: 16,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Mitigar',
+    actions:
+      'Realizar pruebas de integración en entorno sandbox. Documentar APIs existentes. Contratar especialista en interoperabilidad.',
+    responsible: 'Arquitecto de Software',
+    indicator: 'Número de incidencias de integración',
+    frequency: 'Semanal',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r002-1',
+        date: '2026-05-15',
+        comment: 'Se programaron pruebas de integración tempranas. Se identificaron 3 puntos críticos de incompatibilidad.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R003',
+    name: 'Pérdida de Información Durante la Migración',
+    description:
+      'Riesgo de pérdida o corrupción de datos históricos al migrar información al nuevo sistema.',
+    category: 'Datos',
+    phase: 'Ejecución',
+    probability: 3,
+    impact: 5,
+    score: 15,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Mitigar',
+    actions:
+      'Crear respaldo completo antes de migración. Implementar migración en etapas con validación. Definir plan de rollback.',
+    responsible: 'Administrador de Base de Datos',
+    indicator: 'Registros migrados exitosamente',
+    frequency: 'Semanal',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r003-1',
+        date: '2026-05-15',
+        comment: 'Se definió plan de respaldo previo a la migración. Scripts de validación en desarrollo.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R004',
+    name: 'Resistencia al Cambio del Personal',
+    description:
+      'Los empleados podrían mostrar dificultades para adoptar el nuevo sistema.',
+    category: 'Organizacional',
+    phase: 'Monitoreo y Control',
+    probability: 4,
+    impact: 3,
+    score: 12,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Mitigar',
+    actions:
+      'Diseñar programa de gestión del cambio. Involucrar usuarios clave desde etapas tempranas. Implementar comunicación interna efectiva.',
+    responsible: 'Coordinador de Capacitación',
+    indicator: '% de usuarios capacitados',
+    frequency: 'Quincenal',
+    status: 'En Seguimiento',
+    followUps: [
+      {
+        id: 'fu-r004-1',
+        date: '2026-05-20',
+        comment: 'Se programaron jornadas de capacitación. Se identificaron líderes de opinión en cada área.',
+        status: 'En Seguimiento',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R005',
+    name: 'Sobrecostos de Implementación',
+    description:
+      'Incremento inesperado de costos por adquisición de recursos tecnológicos o ajustes del proyecto.',
+    category: 'Financiero',
+    phase: 'Planificación',
+    probability: 3,
+    impact: 4,
+    score: 12,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Mitigar',
+    actions:
+      'Establecer reserva de contingencia del 15%. Monitorear variación presupuestal mensualmente. Requerir aprobación para cambios de alcance.',
+    responsible: 'Gerente del Proyecto',
+    indicator: 'Variación presupuestal (%)',
+    frequency: 'Mensual',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r005-1',
+        date: '2026-05-15',
+        comment: 'Se estableció reserva de contingencia. Presupuesto aprobado por el comité directivo.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R006',
+    name: 'Retrasos del Proveedor Tecnológico',
+    description:
+      'Demoras en la entrega de componentes, licencias o servicios requeridos para el proyecto.',
+    category: 'Proveedores',
+    phase: 'Ejecución',
+    probability: 4,
+    impact: 4,
+    score: 16,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Transferir',
+    actions:
+      'Incluir cláusulas de penalización en contratos. Identificar proveedores alternativos. Solicitar cronograma detallado de entregas.',
+    responsible: 'Coordinador de Compras',
+    indicator: 'Cumplimiento de entregas del proveedor',
+    frequency: 'Semanal',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r006-1',
+        date: '2026-05-15',
+        comment: 'Se revisaron cláusulas contractuales de cumplimiento. Proveedor presentó cronograma actualizado.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R007',
+    name: 'Errores en el Sistema de Reservas',
+    description:
+      'Fallos que generen reservas duplicadas o inconsistentes para funciones de cine.',
+    category: 'Operacional',
+    phase: 'Ejecución',
+    probability: 3,
+    impact: 5,
+    score: 15,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Mitigar',
+    actions:
+      'Implementar suite completa de pruebas funcionales. Definir escenarios de prueba críticos. Establecer ambiente de pruebas de regresión.',
+    responsible: 'Líder QA',
+    indicator: 'Número de errores reportados',
+    frequency: 'Semanal',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r007-1',
+        date: '2026-05-15',
+        comment: 'Se definió plan de pruebas funcionales. Casos de prueba en desarrollo.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R008',
+    name: 'Caídas del Sistema en Horas Pico',
+    description:
+      'Interrupciones del servicio durante momentos de alta demanda.',
+    category: 'Infraestructura',
+    phase: 'Monitoreo y Control',
+    probability: 3,
+    impact: 5,
+    score: 15,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Mitigar',
+    actions:
+      'Realizar pruebas de carga y estrés. Implementar balanceadores de carga. Definir plan de escalabilidad automática.',
+    responsible: 'Administrador de Infraestructura',
+    indicator: 'Disponibilidad del sistema (%)',
+    frequency: 'Semanal',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r008-1',
+        date: '2026-05-15',
+        comment: 'Se realizarán pruebas de carga y rendimiento en ambiente de staging.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R009',
+    name: 'Capacitación Insuficiente de Usuarios',
+    description:
+      'Los usuarios finales podrían no adquirir los conocimientos necesarios para operar la plataforma.',
+    category: 'Talento Humano',
+    phase: 'Monitoreo y Control',
+    probability: 3,
+    impact: 4,
+    score: 12,
+    level: 'Alto',
+    zone: 'Alta',
+    strategy: 'Mitigar',
+    actions:
+      'Diseñar plan de formación progresivo. Crear manuales de usuario. Establecer mesa de ayuda post-implementación.',
+    responsible: 'Coordinador de Capacitación',
+    indicator: 'Nivel de aprobación en capacitaciones',
+    frequency: 'Quincenal',
+    status: 'En Seguimiento',
+    followUps: [
+      {
+        id: 'fu-r009-1',
+        date: '2026-05-20',
+        comment: 'Se diseñó un plan de formación progresivo. Primeras sesiones programadas para junio.',
+        status: 'En Seguimiento',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+  {
+    id: 'R010',
+    name: 'Incumplimiento del Cronograma del Proyecto',
+    description:
+      'Retrasos acumulados que afecten la fecha final de implementación.',
+    category: 'Cronograma',
+    phase: 'Ejecución',
+    probability: 5,
+    impact: 5,
+    score: 25,
+    level: 'Crítico',
+    zone: 'Crítica',
+    strategy: 'Mitigar',
+    actions:
+      'Implementar metodología de control de cronograma (EVM). Reuniones semanales de seguimiento. Definir hitos críticos y alertas tempranas.',
+    responsible: 'Gerente del Proyecto',
+    indicator: '% de avance frente al cronograma',
+    frequency: 'Semanal',
+    status: 'Activo',
+    followUps: [
+      {
+        id: 'fu-r010-1',
+        date: '2026-05-15',
+        comment: 'Se realizará control semanal de hitos y entregables. Dashboard de cronograma implementado.',
+        status: 'Activo',
+      },
+    ],
+    createdAt: '2026-05-01T08:00:00.000Z',
+  },
+];
