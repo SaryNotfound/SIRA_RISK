@@ -1,156 +1,177 @@
-# SIRA — Sistema Inteligente de Riesgos y Análisis
+# SIRA - Sistema Inteligente de Riesgos y Análisis
 
-> Plataforma corporativa de gestión de riesgos aplicada al proyecto:  
-> **Optimización e Integración del Sistema de Gestión de Salas de Cine en Barranquilla**
-
----
-
-## 🚀 Descripción
-
-**SIRA** es una Single Page Application (SPA) de gestión de riesgos diseñada con estándares de producción real. Combina visualización ejecutiva, análisis cualitativo, matriz de riesgos interactiva y un asistente inteligente, todo en una interfaz Dark Corporate UI premium.
+Plataforma web para la gestión de riesgos aplicada al proyecto **Optimización e Integración del Sistema de Gestión de Salas de Cine en Barranquilla**.
 
 ---
 
-## ✨ Características Principales
+## Descripción
 
-| Módulo | Descripción |
-|---|---|
-| **Dashboard Ejecutivo** | 6 KPIs, 4 gráficos Recharts, top riesgos críticos, actividad reciente |
-| **Gestión de Riesgos** | CRUD completo, búsqueda, filtros encadenados, ordenamiento por columna |
-| **Matriz 5×5** | Posicionamiento automático de riesgos, hover tooltip, chips interactivos |
-| **Plan de Monitoreo** | Tabla con próximas revisiones, expansión con historial de seguimientos |
-| **SIRA Assistant** | Chat empresarial con motor de reglas, 12+ patrones de consulta |
-| **Persistencia** | Todo en LocalStorage, datos pre-cargados en primera apertura |
+SIRA es una Single Page Application (SPA) desarrollada para apoyar el proceso de identificación, análisis, evaluación, tratamiento y monitoreo de riesgos de un proyecto de ingeniería. La aplicación integra herramientas de visualización, seguimiento y control en una interfaz moderna orientada a la toma de decisiones.
+
+Su propósito es facilitar la gestión de riesgos mediante indicadores visuales, una matriz de riesgos interactiva, planes de monitoreo y un asistente de consulta basado en reglas.
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Funcionalidades Principales
 
-```
-Frontend:   React 19 + Vite
-Styling:    Tailwind CSS v3
-Routing:    React Router DOM v7
-Charts:     Recharts
-Icons:      Lucide React
-Estado:     Context API + useReducer
-Storage:    LocalStorage (sin backend)
-```
+### Dashboard Ejecutivo
+
+* Indicadores generales del estado de los riesgos.
+* Visualización gráfica de la distribución de riesgos.
+* Identificación de riesgos críticos.
+* Resumen ejecutivo del proyecto.
+
+### Gestión de Riesgos
+
+* Registro de nuevos riesgos.
+* Edición y eliminación de riesgos existentes.
+* Búsqueda y filtrado avanzado.
+* Clasificación por fase, categoría, nivel y estado.
+* Cálculo automático del nivel y zona de riesgo.
+
+### Matriz de Riesgos 5×5
+
+* Ubicación automática de riesgos según probabilidad e impacto.
+* Visualización por niveles de criticidad.
+* Consulta rápida de información mediante interacción con la matriz.
+
+### Plan de Monitoreo
+
+* Seguimiento de indicadores asociados a cada riesgo.
+* Registro de responsables.
+* Definición de frecuencias de revisión.
+* Historial de acciones de seguimiento.
+
+### SIRA Assistant
+
+* Asistente conversacional basado en reglas.
+* Consulta rápida de información del proyecto.
+* Generación de resúmenes ejecutivos.
+* Búsqueda de riesgos por estado, fase o estrategia de respuesta.
+
+### Persistencia de Datos
+
+* Almacenamiento local mediante LocalStorage.
+* Conservación de la información entre sesiones.
+* Carga automática de datos iniciales.
 
 ---
 
-## 📦 Instalación y Ejecución
+## Tecnologías Utilizadas
+
+**Frontend**
+
+* React 19
+* Vite
+* Tailwind CSS
+* React Router DOM
+* Recharts
+* Lucide React
+
+**Gestión de Estado**
+
+* Context API
+* useReducer
+
+**Persistencia**
+
+* LocalStorage
+
+---
+
+## Instalación y Ejecución
 
 ```bash
-# 1. Ingresar al directorio
 cd ADRPROJECT
 
-# 2. Instalar dependencias
 npm install
 
-# 3. Iniciar servidor de desarrollo
 npm run dev
 ```
 
-La aplicación estará disponible en: **http://localhost:5173**
+La aplicación estará disponible en:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-## 🗂️ Estructura del Proyecto
+## Estructura del Proyecto
 
-```
+```text
 src/
-├── assets/            # Recursos estáticos
+├── assets/
 ├── components/
-│   ├── layout/        # Sidebar, Header, Breadcrumbs, MainLayout
-│   ├── common/        # KPICard, Badge, Modal, ConfirmDialog, SearchBar...
-│   ├── dashboard/     # Gráficos y tablas del dashboard
-│   ├── risks/         # Tabla, formulario, detalle, filtros de riesgos
-│   ├── matrix/        # Matriz de riesgos 5×5
-│   ├── monitoring/    # Tabla de monitoreo, timeline de seguimientos
-│   └── assistant/     # FAB, panel de chat, burbujas, typing indicator
-├── context/           # RiskContext + riskReducer
-├── data/              # Datos iniciales + constantes
-├── hooks/             # useLocalStorage, useRiskCalculations, useRiskFilters, useAssistant
-├── pages/             # DashboardPage, RiskManagementPage, ControlCenterPage
-├── routes/            # AppRouter
-├── services/          # storageService (abstracción LocalStorage)
-├── styles/            # index.css (estilos globales)
-└── utils/             # riskCalculations, formatters, assistantEngine
+│   ├── layout/
+│   ├── common/
+│   ├── dashboard/
+│   ├── risks/
+│   ├── matrix/
+│   ├── monitoring/
+│   └── assistant/
+├── context/
+├── data/
+├── hooks/
+├── pages/
+├── routes/
+├── services/
+├── styles/
+└── utils/
 ```
 
 ---
 
-## 📊 Lógica de Cálculos
+## Criterios de Evaluación de Riesgos
 
-| Fórmula | Descripción |
-|---|---|
-| `Score = P × I` | Probabilidad × Impacto (1-25) |
-| Score 1-4 | Nivel **Bajo** · Zona **Baja** |
-| Score 5-9 | Nivel **Moderado** · Zona **Moderada** |
-| Score 10-16 | Nivel **Alto** · Zona **Alta** |
-| Score 17-25 | Nivel **Crítico** · Zona **Crítica** |
+El nivel de riesgo se calcula mediante:
 
----
-
-## 🤖 SIRA Assistant — Comandos
-
-```
-riesgos críticos    → Lista de riesgos nivel Crítico
-riesgos altos       → Lista de riesgos nivel Alto
-riesgos mitigados   → Riesgos con estado Mitigado
-total riesgos       → Conteo total por estado
-resumen general     → KPIs completos del proyecto
-riesgos por fase    → Agrupación por fase PMI
-riesgos por estrategia → Distribución por respuesta
-riesgos por categoría  → Distribución por categoría
-ayuda               → Ver todos los comandos
+```text
+Score = Probabilidad × Impacto
 ```
 
----
+### Clasificación
 
-## 🎨 Sistema de Diseño
-
-```css
-Background:   #0F172A  (dark-900)
-Sidebar/Card: #1E293B  (dark-800)
-Borders:      #334155  (dark-700)
-Primary:      #3B82F6  (blue-500)
-Secondary:    #6366F1  (indigo-500)
-Success:      #10B981  (emerald-500)
-Warning:      #F59E0B  (amber-500)
-Danger:       #EF4444  (red-500)
-Typography:   Inter (Google Fonts)
-```
+| Score   | Nivel    | Zona     |
+| ------- | -------- | -------- |
+| 1 - 4   | Bajo     | Baja     |
+| 5 - 9   | Moderado | Moderada |
+| 10 - 16 | Alto     | Alta     |
+| 17 - 25 | Crítico  | Crítica  |
 
 ---
 
-## 📋 Riesgos Precargados
+## Riesgos Iniciales del Proyecto
 
-La aplicación inicia con **10 riesgos** del proyecto:
-
-| ID | Riesgo | Score | Nivel |
-|---|---|---|---|
-| R001 | Retraso en Integración de Módulos | 20 | 🔴 Crítico |
-| R002 | Fallas de Compatibilidad | 16 | 🟠 Alto |
-| R003 | Pérdida de Info en Migración | 15 | 🟠 Alto |
-| R004 | Resistencia al Cambio | 12 | 🟠 Alto |
-| R005 | Sobrecostos de Implementación | 12 | 🟠 Alto |
-| R006 | Retrasos del Proveedor | 16 | 🟠 Alto |
-| R007 | Errores en Sistema de Reservas | 15 | 🟠 Alto |
-| R008 | Caídas en Horas Pico | 15 | 🟠 Alto |
-| R009 | Capacitación Insuficiente | 12 | 🟠 Alto |
-| R010 | Incumplimiento del Cronograma | 25 | 🔴 Crítico |
+| ID   | Riesgo                                         | Score | Nivel   |
+| ---- | ---------------------------------------------- | ----- | ------- |
+| R001 | Retraso en la integración de módulos           | 20    | Crítico |
+| R002 | Fallas de compatibilidad entre sistemas        | 16    | Alto    |
+| R003 | Pérdida de información durante la migración    | 15    | Alto    |
+| R004 | Resistencia al cambio por parte del personal   | 12    | Alto    |
+| R005 | Sobrecostos de implementación                  | 12    | Alto    |
+| R006 | Retrasos por parte de proveedores tecnológicos | 16    | Alto    |
+| R007 | Errores en el sistema de reservas              | 15    | Alto    |
+| R008 | Caídas del sistema en horarios de alta demanda | 15    | Alto    |
+| R009 | Capacitación insuficiente de usuarios finales  | 12    | Alto    |
+| R010 | Incumplimiento del cronograma del proyecto     | 25    | Crítico |
 
 ---
 
-## 👥 Contexto Académico
+## Contexto Académico
 
-**Proyecto:** Optimización e Integración del Sistema de Gestión de Salas de Cine en Barranquilla  
-**Metodología:** PMI — Gestión de Riesgos (PMBOK)  
-**Fases cubiertas:** Identificación → Análisis Cualitativo → Matriz → Plan de Respuesta → Monitoreo
+Proyecto desarrollado para la asignatura Gestión de Proyectos, aplicando los lineamientos de gestión de riesgos propuestos por PMI y PMBOK.
+
+El sistema cubre las etapas de:
+
+1. Identificación de riesgos.
+2. Análisis cualitativo.
+3. Construcción de la matriz de riesgos.
+4. Plan de respuesta.
+5. Monitoreo y seguimiento.
 
 ---
 
-## 📄 Licencia
+## Versión
 
-Desarrollado con fines académicos — SIRA v1.0
+SIRA v1.0
