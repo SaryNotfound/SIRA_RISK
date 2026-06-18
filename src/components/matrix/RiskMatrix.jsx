@@ -5,8 +5,9 @@
 
 import { useState, useCallback } from 'react';
 import { getMatrixCellColor, getMatrixCellBg, getLevelStyle } from '@/utils/riskCalculations';
+import { calcControlEffectiveness } from '@/utils/controlCalculations';
 import { Badge, LEVEL_VARIANT_MAP } from '@/components/common/Badge';
-import { X, Target, User, BarChart2 } from 'lucide-react';
+import { X, Target, User, BarChart2, ShieldCheck } from 'lucide-react';
 import PropTypes from 'prop-types';
 
 const PROB_LABELS  = ['Muy Baja', 'Baja', 'Media', 'Alta', 'Muy Alta'];
@@ -227,7 +228,7 @@ export function RiskMatrix({ risks, onRiskClick }) {
                         <Badge text={r.level} variant={LEVEL_VARIANT_MAP[r.level] || 'neutral'} />
                       </div>
                       <p className="text-xs font-medium text-slate-100 leading-tight line-clamp-2">{r.name}</p>
-                      <div className="flex items-center gap-3 mt-2">
+                      <div className="flex items-center gap-3 mt-2 flex-wrap">
                         <span className="flex items-center gap-1 text-[10px] text-dark-400">
                           <BarChart2 className="w-3 h-3" />
                           Score {r.score}
@@ -236,6 +237,15 @@ export function RiskMatrix({ risks, onRiskClick }) {
                           <User className="w-3 h-3 shrink-0" />
                           <span className="truncate">{r.responsible}</span>
                         </span>
+                        {r.controls?.length > 0 && (
+                          <span 
+                            className="flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border border-dark-600 bg-dark-700/50"
+                            title={`Efectividad: ${calcControlEffectiveness(r.controls).percentage}%`}
+                          >
+                            <ShieldCheck className="w-3 h-3 text-primary-400" />
+                            {r.controls.length} ctrls
+                          </span>
+                        )}
                       </div>
                     </button>
                   );
@@ -258,6 +268,12 @@ export function RiskMatrix({ risks, onRiskClick }) {
             <span className="flex items-center gap-1"><Target className="w-3 h-3" />{hoveredRisk.strategy}</span>
             <span className="flex items-center gap-1"><User className="w-3 h-3" />{hoveredRisk.responsible}</span>
           </div>
+          {hoveredRisk.controls?.length > 0 && (
+            <div className="flex items-center gap-1 text-primary-400/80 pt-1 border-t border-dark-600 mt-1">
+              <ShieldCheck className="w-3 h-3" />
+              <span>{hoveredRisk.controls.length} controles · Efectividad {calcControlEffectiveness(hoveredRisk.controls).percentage}%</span>
+            </div>
+          )}
         </div>
       )}
 

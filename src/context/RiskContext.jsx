@@ -5,7 +5,7 @@
 
 import { createContext, useContext, useReducer, useEffect, useCallback } from 'react';
 import { riskReducer, initialState, ACTIONS } from './riskReducer';
-import { getItem } from '@/services/storageService';
+import { getItem, setItem } from '@/services/storageService';
 import { initialRisks } from '@/data/initialRisks';
 import { STORAGE_KEYS } from '@/data/categories';
 
@@ -24,7 +24,36 @@ export function RiskProvider({ children }) {
   useEffect(() => {
     const stored = getItem(STORAGE_KEYS.RISKS, null);
     if (stored && Array.isArray(stored) && stored.length > 0) {
-      dispatch({ type: ACTIONS.LOAD_STORAGE, payload: stored });
+      // Migración automática: si los riesgos en localStorage no tienen controles,
+      // les asociamos los controles iniciales predefinidos para facilitar la visualización.
+      let migrated = false;
+      const updatedRisks = stored.map(storedRisk => {
+        if (!storedRisk.controls || storedRisk.controls.length === 0) {
+          const defaultRisk = initialRisks.find(r => r.id === storedRisk.id);
+          if (defaultRisk && defaultRisk.controls && defaultRisk.controls.length > 0) {
+            migrated = true;
+            return {
+              ...storedRisk,
+              controls: defaultRisk.controls
+            };
+          }
+        }
+        // Asegurar que al menos existe el array controls
+        if (!storedRisk.controls) {
+          migrated = true;
+          return {
+            ...storedRisk,
+            controls: []
+          };
+        }
+        return storedRisk;
+      });
+
+      if (migrated) {
+        setItem(STORAGE_KEYS.RISKS, updatedRisks);
+      }
+
+      dispatch({ type: ACTIONS.LOAD_STORAGE, payload: updatedRisks });
     } else {
       dispatch({ type: ACTIONS.LOAD_STORAGE, payload: initialRisks });
     }
@@ -55,6 +84,30 @@ export function RiskProvider({ children }) {
     });
   }, []);
 
+  /** Agrega un nuevo control a un riesgo */
+  const addControl = useCallback((riskId, controlData) => {
+    dispatch({
+      type: ACTIONS.ADD_CONTROL,
+      payload: { riskId, control: controlData },
+    });
+  }, []);
+
+  /** Actualiza un control existente de un riesgo */
+  const updateControl = useCallback((riskId, controlData) => {
+    dispatch({
+      type: ACTIONS.UPDATE_CONTROL,
+      payload: { riskId, control: controlData },
+    });
+  }, []);
+
+  /** Elimina un control de un riesgo */
+  const deleteControl = useCallback((riskId, controlId) => {
+    dispatch({
+      type: ACTIONS.DELETE_CONTROL,
+      payload: { riskId, controlId },
+    });
+  }, []);
+
   const value = {
     risks: state.risks,
     isLoaded: state.isLoaded,
@@ -63,6 +116,9 @@ export function RiskProvider({ children }) {
     updateRisk,
     deleteRisk,
     addFollowUp,
+    addControl,
+    updateControl,
+    deleteControl,
   };
 
   return (

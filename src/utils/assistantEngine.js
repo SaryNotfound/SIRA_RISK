@@ -110,6 +110,10 @@ export function processAssistantMessage(input, risks) {
       '**📌 Estado:**',
       '• `en seguimiento` · `riesgos cerrados` · `atención inmediata`',
       '',
+      '**🛡️ Controles de Riesgo:**',
+      '• `resumen controles` · `controles efectivos` · `controles deficientes`',
+      '• `riesgos sin controles` · `efectividad global` · `controles R003`',
+      '',
       '_Puedes escribir en lenguaje natural, SIRA interpreta tu consulta automáticamente._',
     ].join('\n');
   }
@@ -477,6 +481,138 @@ export function processAssistantMessage(input, risks) {
       risk.indicator ? `• **Indicador:** ${risk.indicator}` : '',
       risk.actions ? `\n**Acciones:** ${risk.actions}` : '',
     ].filter(l => l !== '').join('\n');
+  }
+
+  // ══ CONTROLES (GENÉRICO Y FILTROS) ══════════════════════════
+  if (has(n, ['controles efectivos', 'control efectivo', 'controles altos', 'control alto'])) {
+    const list = [];
+    risks.forEach(r => {
+      if (r.controls) {
+        const efectivos = r.controls.filter(c => c.evaluation >= 4 && c.status !== 'No Aplica');
+        if (efectivos.length > 0) list.push({ risk: r, controls: efectivos });
+      }
+    });
+    const lines = [`🛡️ **Controles Efectivos (Evaluación ≥ 4)**`, ''];
+    if (list.length === 0) {
+      lines.push('_No se encontraron controles efectivos._');
+    } else {
+      list.forEach(({ risk, controls }) => {
+        lines.push(`**${risk.id} — ${risk.name}**`);
+        controls.forEach(c => lines.push(`  ↳ ✅ ${c.name} (Evaluación: ${c.evaluation}/5)`));
+      });
+    }
+    return lines.join('\n');
+  }
+
+  if (has(n, ['controles deficientes', 'control deficiente', 'controles bajos', 'control bajo'])) {
+    const list = [];
+    risks.forEach(r => {
+      if (r.controls) {
+        const deficientes = r.controls.filter(c => c.evaluation <= 1 && c.status !== 'No Aplica');
+        if (deficientes.length > 0) list.push({ risk: r, controls: deficientes });
+      }
+    });
+    const lines = [`⚠️ **Controles Deficientes (Evaluación ≤ 1)**`, ''];
+    if (list.length === 0) {
+      lines.push('✅ _No hay controles deficientes registrados._');
+    } else {
+      list.forEach(({ risk, controls }) => {
+        lines.push(`**${risk.id} — ${risk.name}**`);
+        controls.forEach(c => lines.push(`  ↳ ❌ ${c.name} (Evaluación: ${c.evaluation}/5)`));
+      });
+    }
+    return lines.join('\n');
+  }
+
+  if (has(n, ['sin controles', 'sin control', 'riesgos sin control'])) {
+    const list = risks.filter(r => !r.controls || r.controls.length === 0);
+    const lines = [`🚨 **Riesgos sin Controles Registrados** (${list.length} encontrados)`, ''];
+    if (list.length === 0) {
+      lines.push('✅ _Todos los riesgos tienen al menos un control registrado._');
+    } else {
+      list.push(fmtListShort(list));
+      lines.push('');
+      lines.push('⚠️ **Acción:** Se recomienda definir e implementar controles para estos riesgos.');
+    }
+    return lines.join('\n');
+  }
+
+  if (has(n, ['efectividad', 'madurez global', 'efectividad global'])) {
+    let sumEvals = 0;
+    let evalCount = 0;
+    risks.forEach(r => {
+      if (r.controls) {
+        r.controls.forEach(c => {
+          if (c.status !== 'No Aplica') {
+            evalCount++;
+            sumEvals += (c.evaluation || 0);
+          }
+        });
+      }
+    });
+    const pct = evalCount > 0 ? Math.round((sumEvals / (evalCount * 5)) * 100) : 0;
+    return [
+      `🎯 **Efectividad Global de Controles**`,
+      '',
+      `• Controles evaluables: **${evalCount}**`,
+      `• Efectividad promedio: **${pct}%**`,
+      '',
+      pct >= 80 ? '🌟 Excelente nivel de madurez en los controles.' :
+      pct >= 60 ? '👍 Buen nivel, pero hay margen de mejora.' :
+      '⚠️ Nivel de madurez bajo. Requiere fortalecimiento de controles.',
+    ].join('\n');
+  }
+
+  if (has(n, ['controles r', 'control r']) && n.match(/r\d{3}/)) {
+    const riskIdMatch = n.match(/(r\d{3})/i);
+    const riskId = riskIdMatch ? riskIdMatch[1].toUpperCase() : null;
+    const risk = risks.find(r => r.id === riskId);
+    
+    if (!risk) return `❌ No encontré ningún riesgo con el ID **${riskId}**.`;
+    
+    const controls = risk.controls || [];
+    const lines = [`🛡️ **Controles del Riesgo ${riskId}**`, `*${risk.name}*`, ''];
+    
+    if (controls.length === 0) {
+      lines.push('⚠️ _Este riesgo no tiene controles registrados._');
+    } else {
+      controls.forEach(c => {
+        lines.push(`• **${c.name}** (${c.status})`);
+        lines.push(`  Evaluación: ${c.status === 'No Aplica' ? 'N/A' : `${c.evaluation}/5`}`);
+        lines.push(`  Responsable: ${c.responsible}`);
+        if (c.observations) lines.push(`  Obs: _${c.observations}_`);
+        lines.push('');
+      });
+    }
+    return lines.join('\n');
+  }
+
+  if (has(n, ['resumen controles', 'controles'])) {
+    let total = 0, efectivos = 0, deficientes = 0, sinControles = 0;
+    risks.forEach(r => {
+      if (!r.controls || r.controls.length === 0) {
+        sinControles++;
+      } else {
+        total += r.controls.length;
+        r.controls.forEach(c => {
+          if (c.status !== 'No Aplica') {
+            if (c.evaluation >= 4) efectivos++;
+            if (c.evaluation <= 1) deficientes++;
+          }
+        });
+      }
+    });
+    
+    return [
+      `🛡️ **Resumen de Controles de Riesgo**`,
+      '',
+      `• Total de controles implementados: **${total}**`,
+      `• Controles efectivos (≥4): **${efectivos}**`,
+      `• Controles deficientes (≤1): **${deficientes}**`,
+      `• Riesgos sin controles: **${sinControles}**`,
+      '',
+      '💡 Pregunta por *"controles efectivos"*, *"riesgos sin controles"*, o *"efectividad global"*.',
+    ].join('\n');
   }
 
   // ══ RESPONSABLES (GENÉRICO) ══════════════════════════════════

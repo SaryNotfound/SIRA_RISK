@@ -6,6 +6,8 @@
 import { useLocation } from 'react-router-dom';
 import { Breadcrumbs } from './Breadcrumbs';
 import { useRisk } from '@/context/RiskContext';
+import { clearSiraStorage } from '@/services/storageService';
+import { RotateCcw } from 'lucide-react';
 import PropTypes from 'prop-types';
 
 const PAGE_TITLES = {
@@ -27,6 +29,13 @@ export function Header({ onMenuToggle, collapsed }) {
   const criticalCount  = risks.filter(r => r.level === 'Crítico').length;
   const highCount      = risks.filter(r => r.level === 'Alto').length;
   const trackingCount  = risks.filter(r => r.status === 'En Seguimiento').length;
+
+  const handleReset = () => {
+    if (window.confirm('¿Deseas restablecer la base de datos de SIRA a los valores iniciales? Esto cargará todos los controles predefinidos.')) {
+      clearSiraStorage();
+      window.location.reload();
+    }
+  };
 
   return (
     <header
@@ -80,6 +89,17 @@ export function Header({ onMenuToggle, collapsed }) {
           <span className="w-1.5 h-1.5 rounded-full bg-success-500 animate-pulse" />
           Sistema Activo
         </span>
+
+        {/* Botón de Restablecer */}
+        <button
+          onClick={handleReset}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg
+                     bg-dark-700 hover:bg-dark-600 border border-dark-600 hover:border-dark-500 text-dark-400 hover:text-slate-100 text-xs font-semibold transition-all duration-200 cursor-pointer"
+          title="Restablecer base de datos inicial con controles predefinidos"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          Restablecer
+        </button>
 
         {/* Proyecto info */}
         <div className="hidden xl:block text-right pl-2 border-l border-dark-700">

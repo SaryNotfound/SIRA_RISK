@@ -19,7 +19,7 @@ import { PlusCircle, ShieldAlert } from 'lucide-react';
  * Página de gestión completa del registro de riesgos.
  */
 export function RiskManagementPage() {
-  const { risks, isLoaded, addRisk, updateRisk, deleteRisk, addFollowUp } = useRisk();
+  const { risks, isLoaded, addRisk, updateRisk, deleteRisk, addFollowUp, addControl, updateControl, deleteControl } = useRisk();
 
   const {
     filteredRisks, searchTerm, setSearchTerm,
@@ -59,6 +59,24 @@ export function RiskManagementPage() {
     const updated = risks.find(r => r.id === riskId);
     if (updated) setViewRisk(updated);
   }, [addFollowUp, risks]);
+
+  const handleAddControl = useCallback((riskId, controlData) => {
+    addControl(riskId, controlData);
+    const updated = risks.find(r => r.id === riskId);
+    if (updated) setViewRisk(updated);
+  }, [addControl, risks]);
+
+  const handleUpdateControl = useCallback((riskId, controlData) => {
+    updateControl(riskId, controlData);
+    const updated = risks.find(r => r.id === riskId);
+    if (updated) setViewRisk(updated);
+  }, [updateControl, risks]);
+
+  const handleDeleteControl = useCallback((riskId, controlId) => {
+    deleteControl(riskId, controlId);
+    const updated = risks.find(r => r.id === riskId);
+    if (updated) setViewRisk(updated);
+  }, [deleteControl, risks]);
 
   // Actualizar viewRisk cuando cambia el array de riesgos
   const currentViewRisk = viewRisk
@@ -148,6 +166,9 @@ export function RiskManagementPage() {
         risk={currentViewRisk}
         onClose={() => setViewRisk(null)}
         onAddFollowUp={handleAddFollowUp}
+        onAddControl={handleAddControl}
+        onUpdateControl={handleUpdateControl}
+        onDeleteControl={handleDeleteControl}
       />
 
       {/* ── Diálogo: Confirmar Eliminación ── */}

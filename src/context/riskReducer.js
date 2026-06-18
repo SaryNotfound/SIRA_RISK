@@ -15,6 +15,9 @@ export const ACTIONS = {
   UPDATE_RISK: 'UPDATE_RISK',
   DELETE_RISK: 'DELETE_RISK',
   ADD_FOLLOWUP: 'ADD_FOLLOWUP',
+  ADD_CONTROL: 'ADD_CONTROL',
+  UPDATE_CONTROL: 'UPDATE_CONTROL',
+  DELETE_CONTROL: 'DELETE_CONTROL',
 };
 
 // ── Estado Inicial ────────────────────────────────────────
@@ -101,6 +104,58 @@ export function riskReducer(state, action) {
         return {
           ...risk,
           followUps: [...(risk.followUps || []), newFollowUp],
+          updatedAt: new Date().toISOString(),
+        };
+      });
+      persistRisks(updated);
+      return { ...state, risks: updated };
+    }
+
+    // ── Agregar control a un riesgo
+    case ACTIONS.ADD_CONTROL: {
+      const { riskId, control } = action.payload;
+      const updated = state.risks.map(risk => {
+        if (risk.id !== riskId) return risk;
+        const newControl = {
+          ...control,
+          createdAt: new Date().toISOString(),
+        };
+        return {
+          ...risk,
+          controls: [...(risk.controls || []), newControl],
+          updatedAt: new Date().toISOString(),
+        };
+      });
+      persistRisks(updated);
+      return { ...state, risks: updated };
+    }
+
+    // ── Actualizar control existente
+    case ACTIONS.UPDATE_CONTROL: {
+      const { riskId, control } = action.payload;
+      const updated = state.risks.map(risk => {
+        if (risk.id !== riskId) return risk;
+        const updatedControls = (risk.controls || []).map(c => 
+          c.id === control.id ? { ...control, updatedAt: new Date().toISOString() } : c
+        );
+        return {
+          ...risk,
+          controls: updatedControls,
+          updatedAt: new Date().toISOString(),
+        };
+      });
+      persistRisks(updated);
+      return { ...state, risks: updated };
+    }
+
+    // ── Eliminar control
+    case ACTIONS.DELETE_CONTROL: {
+      const { riskId, controlId } = action.payload;
+      const updated = state.risks.map(risk => {
+        if (risk.id !== riskId) return risk;
+        return {
+          ...risk,
+          controls: (risk.controls || []).filter(c => c.id !== controlId),
           updatedAt: new Date().toISOString(),
         };
       });

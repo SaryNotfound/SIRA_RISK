@@ -3,7 +3,7 @@
 // Timeline visual de seguimientos de un riesgo
 // ============================================================
 
-import { CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Clock, AlertCircle, ShieldCheck } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 import { formatDate } from '@/utils/formatters';
 import PropTypes from 'prop-types';
@@ -32,8 +32,9 @@ const STATUS_DOT = {
 /**
  * Timeline vertical de seguimientos.
  * @param {Array} followUps - Array de seguimientos del riesgo
+ * @param {Array} controls - Opcional. Array de controles asociados al riesgo
  */
-export function FollowUpTimeline({ followUps }) {
+export function FollowUpTimeline({ followUps, controls = [] }) {
   if (!followUps || followUps.length === 0) {
     return (
       <EmptyState
@@ -94,6 +95,21 @@ export function FollowUpTimeline({ followUps }) {
               <p className="text-sm text-dark-300 leading-relaxed bg-dark-700/30 rounded-lg px-3 py-2.5 border border-dark-600/30">
                 {fu.comment}
               </p>
+              {/* Badges de controles asociados */}
+              {fu.controlIds && fu.controlIds.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {fu.controlIds.map(ctrlId => {
+                    const ctrl = controls?.find(c => c.id === ctrlId);
+                    if (!ctrl) return null;
+                    return (
+                      <span key={ctrlId} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-dark-800 text-dark-400 border border-dark-600">
+                        <ShieldCheck className="w-3 h-3 text-dark-500" />
+                        {ctrl.name}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         );
@@ -108,7 +124,9 @@ FollowUpTimeline.propTypes = {
     date: PropTypes.string,
     comment: PropTypes.string,
     status: PropTypes.string,
+    controlIds: PropTypes.array,
   })),
+  controls: PropTypes.array,
 };
 
 export default FollowUpTimeline;

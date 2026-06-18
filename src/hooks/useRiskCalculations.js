@@ -122,6 +122,45 @@ export function useRiskCalculations(risks = []) {
       });
   }, [risks]);
 
+  // ── KPIs de Controles ────────────────────────────────────
+  const controlKpis = useMemo(() => {
+    let totalControls = 0;
+    let effectiveControls = 0;
+    let deficientControls = 0;
+    let risksWithoutControls = 0;
+    let sumEvaluations = 0;
+    let evaluableControls = 0;
+
+    risks.forEach(risk => {
+      const controls = risk.controls || [];
+      if (controls.length === 0) {
+        risksWithoutControls++;
+      } else {
+        totalControls += controls.length;
+        controls.forEach(ctrl => {
+          if (ctrl.status !== 'No Aplica') {
+            evaluableControls++;
+            sumEvaluations += (ctrl.evaluation || 0);
+            if (ctrl.evaluation >= 4) effectiveControls++;
+            if (ctrl.evaluation <= 1) deficientControls++;
+          }
+        });
+      }
+    });
+
+    const globalAvgEffectiveness = evaluableControls > 0
+      ? Math.round((sumEvaluations / (evaluableControls * 5)) * 100)
+      : 0;
+
+    return {
+      totalControls,
+      effectiveControls,
+      deficientControls,
+      risksWithoutControls,
+      globalAvgEffectiveness,
+    };
+  }, [risks]);
+
   return {
     kpis,
     byCategory,
@@ -131,6 +170,7 @@ export function useRiskCalculations(risks = []) {
     topCritical,
     recentActivity,
     monitoringData,
+    controlKpis,
   };
 }
 

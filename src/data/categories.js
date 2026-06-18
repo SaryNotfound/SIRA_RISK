@@ -107,3 +107,32 @@ export const STORAGE_KEYS = {
 };
 
 export const APP_VERSION = '1.0.0';
+
+// ============================================================
+// CONTROLES DE RIESGO
+// ============================================================
+
+export const CONTROL_STATUSES = [
+  'Planificado',
+  'En Implementación',
+  'Implementado',
+  'No Aplica',
+];
+
+export const CONTROL_EVALUATION_SCALE = [
+  { value: 0, label: '0 — Sin Control', description: 'El control no se ha implementado' },
+  { value: 1, label: '1 — Crítico', description: 'Control crítico / muy inefectivo' },
+  { value: 2, label: '2 — Deficiente', description: 'Control deficiente, se aplica de forma inconsistente' },
+  { value: 3, label: '3 — Aceptable', description: 'Control aceptable, reduce parcialmente el riesgo' },
+  { value: 4, label: '4 — Bueno', description: 'Control efectivo, funciona correctamente' },
+  { value: 5, label: '5 — Excelente', description: 'Control excelente, óptimo nivel de protección' },
+];
+
+export const CONTROL_MATURITY_COLORS = {
+  0: { hex: '#64748B', bg: 'bg-dark-500/20', text: 'text-dark-400', border: 'border-dark-500/30' },
+  1: { hex: '#EF4444', bg: 'bg-danger-500/20', text: 'text-danger-400', border: 'border-danger-500/30' },
+  2: { hex: '#F97316', bg: 'bg-orange-500/20', text: 'text-orange-400', border: 'border-orange-500/30' },
+  3: { hex: '#F59E0B', bg: 'bg-warning-500/20', text: 'text-warning-400', border: 'border-warning-500/30' },
+  4: { hex: '#10B981', bg: 'bg-success-500/20', text: 'text-success-400', border: 'border-success-500/30' },
+  5: { hex: '#3B82F6', bg: 'bg-primary-500/20', text: 'text-primary-400', border: 'border-primary-500/30' },
+};

@@ -21,7 +21,7 @@ const TABS = [
  * Página Centro de Control con tabs para Matriz y Monitoreo.
  */
 export function ControlCenterPage() {
-  const { risks, isLoaded, addFollowUp } = useRisk();
+  const { risks, isLoaded, addFollowUp, addControl, updateControl, deleteControl } = useRisk();
   const { monitoringData } = useRiskCalculations(risks);
   const [activeTab, setActiveTab] = useState('matrix');
   const [viewRisk, setViewRisk] = useState(null);
@@ -35,6 +35,24 @@ export function ControlCenterPage() {
     const updated = risks.find(r => r.id === riskId);
     if (updated) setViewRisk(updated);
   }, [addFollowUp, risks]);
+
+  const handleAddControl = useCallback((riskId, controlData) => {
+    addControl(riskId, controlData);
+    const updated = risks.find(r => r.id === riskId);
+    if (updated) setViewRisk(updated);
+  }, [addControl, risks]);
+
+  const handleUpdateControl = useCallback((riskId, controlData) => {
+    updateControl(riskId, controlData);
+    const updated = risks.find(r => r.id === riskId);
+    if (updated) setViewRisk(updated);
+  }, [updateControl, risks]);
+
+  const handleDeleteControl = useCallback((riskId, controlId) => {
+    deleteControl(riskId, controlId);
+    const updated = risks.find(r => r.id === riskId);
+    if (updated) setViewRisk(updated);
+  }, [deleteControl, risks]);
 
   // Riesgo actualizado en tiempo real
   const currentViewRisk = viewRisk
@@ -126,6 +144,9 @@ export function ControlCenterPage() {
         risk={currentViewRisk}
         onClose={() => setViewRisk(null)}
         onAddFollowUp={handleAddFollowUp}
+        onAddControl={handleAddControl}
+        onUpdateControl={handleUpdateControl}
+        onDeleteControl={handleDeleteControl}
       />
     </div>
   );

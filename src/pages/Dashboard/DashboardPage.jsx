@@ -6,6 +6,7 @@
 import { useRisk } from '@/context/RiskContext';
 import { useRiskCalculations } from '@/hooks/useRiskCalculations';
 import { KPISection } from '@/components/dashboard/KPISection';
+import { ControlKPISection } from '@/components/dashboard/ControlKPISection';
 import { RiskByCategory } from '@/components/dashboard/RiskByCategory';
 import { RiskByPhase } from '@/components/dashboard/RiskByPhase';
 import { RiskByStrategy } from '@/components/dashboard/RiskByStrategy';
@@ -30,6 +31,11 @@ export function DashboardPage() {
 
       {/* ── Sección KPIs Superiores ── */}
       <KPISection kpis={calcs.kpis} />
+
+      <div className="sira-divider" />
+
+      {/* ── Sección KPIs de Controles ── */}
+      <ControlKPISection kpis={calcs.controlKpis} />
 
       <div className="sira-divider" />
 

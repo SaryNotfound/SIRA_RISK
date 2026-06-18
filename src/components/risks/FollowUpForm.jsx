@@ -21,9 +21,15 @@ const EMPTY = {
  * @param {Function} onSubmit - Callback con los datos del seguimiento
  * @param {Function} onCancel - Callback cancelar
  * @param {string} currentStatus - Estado actual del riesgo
+ * @param {Array} controls - Lista de controles asociados al riesgo
  */
-export function FollowUpForm({ onSubmit, onCancel, currentStatus }) {
-  const [form, setForm] = useState({ ...EMPTY, status: currentStatus || 'Activo' });
+export function FollowUpForm({ onSubmit, onCancel, currentStatus, controls = [] }) {
+  const [form, setForm] = useState({
+    date: TODAY,
+    comment: '',
+    status: currentStatus || 'Activo',
+    controlIds: [],
+  });
   const [errors, setErrors] = useState({});
 
   const handleChange = (field, value) => {
@@ -39,6 +45,18 @@ export function FollowUpForm({ onSubmit, onCancel, currentStatus }) {
     return errs;
   };
 
+  const handleControlToggle = (controlId) => {
+    setForm(prev => {
+      const isSelected = prev.controlIds.includes(controlId);
+      return {
+        ...prev,
+        controlIds: isSelected 
+          ? prev.controlIds.filter(id => id !== controlId)
+          : [...prev.controlIds, controlId]
+      };
+    });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const errs = validate();
@@ -47,6 +65,7 @@ export function FollowUpForm({ onSubmit, onCancel, currentStatus }) {
       date: form.date,
       comment: form.comment.trim(),
       status: form.status,
+      controlIds: form.controlIds,
     });
   };
 
@@ -92,6 +111,36 @@ export function FollowUpForm({ onSubmit, onCancel, currentStatus }) {
         </div>
       </div>
 
+      {/* Selector de Controles (Solo si hay controles) */}
+      {controls && controls.length > 0 && (
+        <div>
+          <label className="sira-label">Controles Asociados (Opcional)</label>
+          <div className="flex flex-wrap gap-2 mt-1">
+            {controls.map(ctrl => {
+              const isSelected = form.controlIds.includes(ctrl.id);
+              return (
+                <button
+                  key={ctrl.id}
+                  type="button"
+                  onClick={() => handleControlToggle(ctrl.id)}
+                  className={`
+                    px-2.5 py-1 rounded-full text-[11px] font-medium transition-all duration-200 border
+                    flex items-center gap-1.5
+                    ${isSelected 
+                      ? 'bg-primary-500/20 text-primary-400 border-primary-500/50' 
+                      : 'bg-dark-800 text-dark-400 border-dark-600 hover:bg-dark-700'
+                    }
+                  `}
+                >
+                  <ShieldCheck className={`w-3 h-3 ${isSelected ? 'text-primary-400' : 'text-dark-500'}`} />
+                  {ctrl.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Comentario */}
       <div>
         <label className="sira-label" htmlFor="fu-comment">Comentario de seguimiento *</label>
@@ -124,7 +173,8 @@ export function FollowUpForm({ onSubmit, onCancel, currentStatus }) {
 FollowUpForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
-  currentStatus: PropTypes.string,
+  currentStatus: PropTypes.string.isRequired,
+  controls: PropTypes.array,
 };
 
 export default FollowUpForm;
